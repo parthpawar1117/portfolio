@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+/* ============================================================
+   RISOGRAPH PORTFOLIO — LOCKED 3-COLOR PRINT SYSTEM
+   Palette extracted directly from the hero poster:
+     paper  (warm cream)      base / background
+     flame  (orange-red ink)  primary accent, highlights, hover
+     ink    (deep navy)       text, dark UI
+   No colors beyond these three (plus near-white / near-black
+   for contrast). Light theme only — this is a print emulation,
+   the sanctioned single-theme exception.
+   ============================================================ */
+
+@theme {
+  /* --- paper (cream) tonal steps within one family --- */
+  --color-paper: #f7e7c8;        /* page background */
+  --color-paper-soft: #fbefd7;   /* lightest, cards / raised paper */
+  --color-paper-deep: #f0d6a4;   /* alt sections, poster paper */
+  --color-paper-edge: #e6c78f;   /* hairlines on paper */
+
+  /* --- flame (orange / red ink) --- */
+  --color-flame: #e8451c;        /* primary accent */
+  --color-flame-bright: #f5411a; /* hover / active pop */
+  --color-flame-deep: #c8390f;   /* pressed */
+
+  /* --- ink (deep navy) --- */
+  --color-ink: #16305e;          /* body text, primary UI */
+  --color-ink-deep: #0d2148;     /* headings, deepest */
+  --color-ink-soft: #45568a;     /* secondary text (AA on paper) */
+  --color-ink-faint: #8794b4;    /* tertiary / disabled */
+
+  /* fonts */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* motion — branded easings (no linear anywhere user-facing) */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* slight overshoot */
+
+  /* fluid type scale */
+  --text-hero: clamp(3rem, 11vw, 11rem);
+  --text-display: clamp(2.4rem, 6vw, 5.5rem);
+  --text-title: clamp(1.8rem, 3.4vw, 3rem);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+:root {
+  color-scheme: light;
+  --edge: color-mix(in srgb, var(--color-ink) 14%, transparent);
+}
+
+/* Element defaults live in @layer base so Tailwind utilities (color, size)
+   can always override them. */
+@layer base {
+  * {
+    border-color: var(--edge);
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis handles smooth scroll on desktop */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-flame);
+    color: var(--color-paper-soft);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+    color: var(--color-ink-deep);
+    text-wrap: balance;
+  }
+
+  /* focus — branded, never the default ring */
+  :focus-visible {
+    outline: 2px solid var(--color-flame);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+
+/* fluid type-scale utilities (explicit clamps — reliable across Tailwind v4) */
+.t-hero {
+  font-size: clamp(3.2rem, 13vw, 9.5rem);
+  line-height: 0.88;
+}
+.t-display {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+}
+.t-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.9rem);
+}
+
+/* eyebrow label — used sparingly (rationed per section) */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-flame);
+}
+
+/* animated ink underline for links */
+.ink-underline {
+  background-image: linear-gradient(var(--color-flame), var(--color-flame));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition: background-size 0.45s var(--ease-out-expo);
+}
+.ink-underline:hover {
+  background-size: 100% 2px;
+}
+
+/* context-aware selection: navy text highlights orange (the @layer base
+   default); orange/flame text flips to a navy highlight. */
+.text-flame::selection,
+.text-flame ::selection,
+.label::selection,
+.label ::selection {
+  background: var(--color-ink);
+  color: var(--color-paper-soft);
+}
+
+/* misregistration text shadow — a static echo of the hero mechanic */
+.riso-echo {
+  text-shadow:
+    0.04em 0.03em 0 color-mix(in srgb, var(--color-flame) 55%, transparent),
+    -0.03em -0.02em 0 color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+
+/* continuous blended ink-wash — one field for the whole page so the three
+   colours bleed together instead of dividing into hard blocks */
+.inkwash {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 48% at 88% 4%, color-mix(in srgb, var(--color-flame) 20%, transparent), transparent 62%),
+    radial-gradient(52% 46% at 6% 40%, color-mix(in srgb, var(--color-ink) 13%, transparent), transparent 60%),
+    radial-gradient(60% 50% at 92% 72%, color-mix(in srgb, var(--color-flame) 12%, transparent), transparent 64%),
+    radial-gradient(70% 60% at 30% 100%, color-mix(in srgb, var(--color-ink) 20%, transparent), transparent 66%),
+    var(--color-paper);
+}
+
+/* paper grain — applied ONLY to a fixed, pointer-events-none layer */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* --- per-project motif animations (case-study covers) --- */
+.motif-el {
+  transform-box: fill-box;
+}
+@keyframes motifSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes motifBar {
+  0%, 100% { transform: scaleY(0.22); }
+  50% { transform: scaleY(1); }
+}
+@keyframes motifTravel {
+  0% { transform: translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(85%); opacity: 0; }
+}
+@keyframes motifRing {
+  0% { transform: scale(0.45); opacity: 0.7; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes motifPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.88); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes motifDraw {
+  from { stroke-dashoffset: 620; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* flowing wavelength (contact) */
+.wave-flow {
+  animation: waveFlow 7s linear infinite;
+}
+@keyframes waveFlow {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* halftone dot field — decorative background for calm sections */
+.halftone {
+  background-image: radial-gradient(
+    var(--color-flame) 22%,
+    transparent 23%
+  );
+  background-size: 9px 9px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

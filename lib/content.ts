@@ -13,12 +13,20 @@ export const site = {
     "I build intelligent products and turn ideas into impact. Exploring machine learning, building practical products, and experimenting with technology that solves real problems.",
   location: "Pune",
   email: "parthpawarsnap11@gmail.com",
+  // Opens a Gmail compose window — works even when the visitor has no
+  // desktop mail app set up (plain mailto: links silently do nothing there).
+  emailHref:
+    "https://mail.google.com/mail/?view=cm&fs=1&to=parthpawarsnap11@gmail.com",
   resume: "/ParthPawar-Resume.pdf",
   socials: [
     { label: "GitHub", href: "https://github.com/parthpawarsnap11-create" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/parth-pawar/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/parth-pawar-221a2b335/" },
+    { label: "Instagram", href: "https://www.instagram.com/parth__pawar_1/" },
     { label: "Resume", href: "/ParthPawar-Resume.pdf" },
-    { label: "Email", href: "mailto:parthpawarsnap11@gmail.com" },
+    {
+      label: "Email",
+      href: "https://mail.google.com/mail/?view=cm&fs=1&to=parthpawarsnap11@gmail.com",
+    },
   ],
 };
 

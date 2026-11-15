@@ -184,6 +184,23 @@
 @keyframes motifSpin {
   to { transform: rotate(360deg); }
 }
+/* AdvanceMask: dust drawn into the filter + breathing */
+@keyframes maskInL {
+  0% { transform: translateX(0); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.6; }
+  100% { transform: translateX(150px); opacity: 0; }
+}
+@keyframes maskInR {
+  0% { transform: translateX(0); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.6; }
+  100% { transform: translateX(-150px); opacity: 0; }
+}
+@keyframes maskBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
 @keyframes motifBar {
   0%, 100% { transform: scaleY(0.22); }
   50% { transform: scaleY(1); }

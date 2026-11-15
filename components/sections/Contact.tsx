@@ -68,10 +68,11 @@ export function Contact() {
             {site.socials.map((s, i) => {
               const p = [
                 { l: "1%", t: "0%", r: -8 },
-                { l: "48%", t: "24%", r: 7 },
-                { l: "6%", t: "50%", r: -5 },
-                { l: "45%", t: "82%", r: 10 },
-              ][i % 4];
+                { l: "48%", t: "18%", r: 7 },
+                { l: "6%", t: "38%", r: -5 },
+                { l: "45%", t: "60%", r: 10 },
+                { l: "4%", t: "82%", r: -6 },
+              ][i % 5];
               return (
                 <FlipLink
                   key={s.label}

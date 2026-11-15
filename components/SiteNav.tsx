@@ -26,7 +26,7 @@ export function SiteNav() {
         <NavbarLogo />
         <NavItems items={items} />
         <div className="relative z-20 flex items-center gap-3">
-          <NavbarButton href={`mailto:${site.email}`} variant="primary">
+          <NavbarButton href={site.emailHref} target="_blank" rel="noopener noreferrer" variant="primary">
             Let&rsquo;s talk
           </NavbarButton>
         </div>
@@ -53,7 +53,7 @@ export function SiteNav() {
             </motion.a>
           ))}
           <NavbarButton
-            href={`mailto:${site.email}`}
+            href={site.emailHref} target="_blank" rel="noopener noreferrer"
             onClick={() => setOpen(false)}
             variant="primary"
             className="mt-2 w-full"

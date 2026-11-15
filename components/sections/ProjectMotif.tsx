@@ -237,46 +237,94 @@ function Health() {
   );
 }
 
-function Airflow() {
-  // a brushless fan spinning inside pulsing filter rings, centred on (200,100)
+function MaskAnim() {
+  // AdvanceMask: dusty air drifts in from both sides, gets pulled into the
+  // filter vent where the brushless fan spins, and clean air pulses back out.
+  // The whole mask "breathes" gently. Centred on (200,100).
+  const left = [62, 88, 114, 140];
+  const right = [74, 100, 126, 152];
   const blades = Array.from({ length: 5 });
   return (
-    <svg {...svgProps} role="img" aria-label="filtered airflow">
-      <g transform="translate(200,100)">
-        <circle r="82" fill="none" stroke={INK} strokeWidth="1.5" opacity="0.16" />
-        {Array.from({ length: 16 }).map((_, i) => {
-          const a = (i / 16) * Math.PI * 2;
-          return <circle key={i} cx={Math.cos(a) * 82} cy={Math.sin(a) * 82} r="2.4" fill={INK} opacity="0.4" />;
-        })}
+    <svg {...svgProps} role="img" aria-label="AdvanceMask filtering the air">
+      {/* incoming dusty air, left + right */}
+      {left.map((y, i) => (
+        <circle
+          key={`l${i}`}
+          cx="18"
+          cy={y}
+          r={i % 2 ? 3 : 4}
+          fill={INK}
+          opacity="0.55"
+          style={{ animation: "maskInL 2.6s ease-in infinite", animationDelay: `${i * 0.55}s` }}
+        />
+      ))}
+      {right.map((y, i) => (
+        <circle
+          key={`r${i}`}
+          cx="382"
+          cy={y}
+          r={i % 2 ? 4 : 3}
+          fill={INK}
+          opacity="0.55"
+          style={{ animation: "maskInR 2.6s ease-in infinite", animationDelay: `${i * 0.55 + 0.3}s` }}
+        />
+      ))}
+
+      {/* breathing mask */}
+      <g style={{ transformBox: "view-box", transformOrigin: "200px 100px", animation: "maskBreath 3.2s ease-in-out infinite" }}>
+        {/* straps */}
+        <g stroke={INK} strokeWidth="4" fill="none" strokeLinecap="round">
+          <path d="M134 74 C 110 66 100 60 92 52" />
+          <path d="M134 126 C 110 134 100 140 92 148" />
+          <path d="M266 74 C 290 66 300 60 308 52" />
+          <path d="M266 126 C 290 134 300 140 308 148" />
+        </g>
+        {/* body */}
+        <path
+          d="M132 72 C132 46 166 36 200 36 C234 36 268 46 268 72 L268 122 C268 152 236 168 200 168 C164 168 132 152 132 122 Z"
+          fill={INK}
+        />
+        {/* pleats */}
+        <g stroke={PAPER} strokeWidth="2" opacity="0.22" strokeLinecap="round">
+          <path d="M146 62 C 170 54 230 54 254 62" fill="none" />
+          <path d="M144 146 C 170 156 230 156 256 146" fill="none" />
+        </g>
+        {/* filter vent */}
+        <circle cx="200" cy="104" r="30" fill={FLAME} />
+        <circle cx="200" cy="104" r="22" fill={PAPER} />
+        <g transform="translate(200,104)">
+          <g
+            className="motif-el"
+            style={{ transformBox: "fill-box", transformOrigin: "center", animation: "motifSpin 1.6s linear infinite" }}
+          >
+            {/* invisible ring keeps the spin centred on the hub */}
+            <circle r="20" fill="none" />
+            {blades.map((_, i) => (
+              <path
+                key={i}
+                d="M0 0 C 4 -7 13 -14 19 -10 C 15 -5 8 -2 0 0 Z"
+                fill={INK}
+                transform={`rotate(${(i / blades.length) * 360})`}
+              />
+            ))}
+          </g>
+          <circle r="4.5" fill={FLAME} />
+        </g>
+      </g>
+
+      {/* clean air pulsing out of the vent */}
+      <g transform="translate(200,104)">
         {[0, 1, 2].map((i) => (
           <circle
             key={i}
             className="motif-el"
-            r="44"
+            r="34"
             fill="none"
             stroke={FLAME}
-            strokeWidth="2.5"
-            style={{ animation: "motifRing 3s ease-out infinite", animationDelay: `${i}s` }}
+            strokeWidth="2"
+            style={{ animation: "motifRing 2.4s ease-out infinite", animationDelay: `${i * 0.8}s` }}
           />
         ))}
-        <circle r="58" fill={INK} />
-        <g
-          className="motif-el"
-          style={{ transformBox: "fill-box", transformOrigin: "center", animation: "motifSpin 2.4s linear infinite" }}
-        >
-          {/* invisible ring makes the group's box symmetric about the hub */}
-          <circle r="48" fill="none" />
-          {blades.map((_, i) => (
-            <path
-              key={i}
-              d="M0 0 C 10 -16 30 -30 44 -22 C 34 -12 18 -4 0 0 Z"
-              fill={PAPER}
-              transform={`rotate(${(i / blades.length) * 360})`}
-            />
-          ))}
-        </g>
-        <circle r="11" fill={FLAME} />
-        <circle r="4.5" fill={PAPER} />
       </g>
     </svg>
   );
@@ -286,7 +334,7 @@ const MOTIFS: Record<string, () => React.JSX.Element> = {
   zyphron: Pipeline,
   "eeg-analysis": Waveform,
   "totp-authenticator": ZeroTrust,
-  advancemask: Airflow,
+  advancemask: MaskAnim,
   campusfix: Dag,
   libraiq: Health,
   graph: Graph,

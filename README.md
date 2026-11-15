@@ -47,4 +47,4 @@ background is keyed out automatically, so only the subject becomes grains.
 | flame | `#E8451C` | orange-red accent            |
 | ink   | `#16305E` | deep navy — text & solid UI  |
 
-Design system adapted from [Folio-Dunes-Oasis](https://folio-dunes-oasis.vercel.app/).
+

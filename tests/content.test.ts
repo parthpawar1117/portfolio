@@ -2,12 +2,25 @@ import { describe, expect, it } from "vitest";
 import { checkpoints, experiments, features, ventures, site } from "@/lib/content";
 
 describe("content", () => {
-  it("leads with the strongest GitHub work", () => {
-    expect(experiments.slice(0, 3).map((e) => e.slug)).toEqual([
+  it("leads with this week's four builds, then the earlier strongest work", () => {
+    expect(experiments.slice(0, 6).map((e) => e.slug)).toEqual([
+      "crypto-red-list",
+      "voicelens",
+      "quantumvault",
+      "featherweight-locks",
       "why-did-my-bag-move",
       "feereflex",
-      "cybersentinel",
     ]);
+  });
+
+  it("gives every new build a source repo, and a live demo where one exists", () => {
+    const bySlug = Object.fromEntries(experiments.map((e) => [e.slug, e]));
+    for (const slug of ["crypto-red-list", "voicelens", "quantumvault", "featherweight-locks"]) {
+      expect(bySlug[slug].repo).toMatch(/^https:\/\/github\.com\/parthpawar1117\//);
+    }
+    expect(bySlug["crypto-red-list"].site).toBe("https://crypto-red-list.vercel.app");
+    expect(bySlug["voicelens"].site).toBe("https://landing-six-rho-51.vercel.app");
+    expect(bySlug["quantumvault"].site).toBe("https://parthpawar1117.github.io/quantumvault/");
   });
 
   it("gives every experiment a unique slug and run id, and real metrics", () => {

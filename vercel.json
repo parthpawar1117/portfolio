@@ -1,5 +1,10 @@
 {
   "framework": "nextjs",
   "buildCommand": "next build",
-  "outputDirectory": ".next"
+  "outputDirectory": ".next",
+  "redirects": [
+    { "source": "/work/totp-authenticator", "destination": "/#experiments", "permanent": true },
+    { "source": "/work/:slug", "destination": "/#:slug", "permanent": true },
+    { "source": "/work", "destination": "/#experiments", "permanent": true }
+  ]
 }

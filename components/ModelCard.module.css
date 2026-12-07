@@ -1,0 +1,44 @@
+.footer {
+  padding: clamp(72px, 10vw, 120px) 0 40px;
+  border-top: 2px solid var(--ink);
+}
+
+.card {
+  margin-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.row dt {
+  color: var(--mute);
+}
+
+.base {
+  margin-top: clamp(56px, 8vw, 96px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.big {
+  font-family: var(--serif);
+  font-size: clamp(64px, 17vw, 260px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  padding-bottom: 0.08em;
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

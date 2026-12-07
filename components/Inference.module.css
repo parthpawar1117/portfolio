@@ -1,0 +1,124 @@
+.section {
+  background: var(--paper-2);
+}
+
+.terminal {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #121212;
+  color: #ebe6da;
+  font-family: var(--mono);
+  font-size: 15px;
+  box-shadow: 0 30px 80px -40px rgb(20 20 20 / 0.6);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #1d1d1d;
+}
+.bar span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #3a3a3a;
+}
+.bar span:first-child {
+  background: var(--signal);
+}
+.bar p {
+  margin-left: 12px;
+  font-size: 12px;
+  color: #8a857a;
+}
+
+.screen {
+  padding: clamp(18px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.line {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.prompt {
+  color: var(--signal);
+  margin-right: 8px;
+}
+.str {
+  color: #9fd8a8;
+}
+
+.input {
+  width: 100%;
+  resize: vertical;
+  background: transparent;
+  border: 1px dashed #4a4a4a;
+  border-radius: 4px;
+  color: #fff;
+  font: inherit;
+  padding: 12px 14px;
+  margin: 4px 0;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--signal);
+}
+.input::placeholder {
+  color: #6f6a60;
+}
+
+.out {
+  min-height: 1.6em;
+}
+.ok {
+  color: #6fe3a0;
+}
+.muted {
+  color: #6f6a60;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.actions :global(.btn) {
+  border-color: #ebe6da;
+  color: #ebe6da;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--mono);
+}
+.actions :global(.btn--signal) {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #fff;
+}
+.actions :global(.btn):hover {
+  background: #ebe6da;
+  color: #121212;
+}
+
+.socials {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 36px;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+.socials a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+}
+.socials a:hover {
+  color: var(--signal);
+  border-color: var(--signal);
+}

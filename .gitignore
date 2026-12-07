@@ -40,7 +40,4 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# private content & source material — NEVER publish to the repo
-/personal details
-photo.PNG
-.qodo
+.vercel

@@ -1,252 +1,298 @@
-@import "tailwindcss";
+/* ============================================================================
+   parth.fit() — live ML console
+   Near-black instrument panels, electric blue + signal orange, everything
+   labelled like a figure, everything that can move is actually running.
+   ============================================================================ */
 
-/* ============================================================
-   RISOGRAPH PORTFOLIO — LOCKED 3-COLOR PRINT SYSTEM
-   Palette extracted directly from the hero poster:
-     paper  (warm cream)      base / background
-     flame  (orange-red ink)  primary accent, highlights, hover
-     ink    (deep navy)       text, dark UI
-   No colors beyond these three (plus near-white / near-black
-   for contrast). Light theme only — this is a print emulation,
-   the sanctioned single-theme exception.
-   ============================================================ */
-
-@theme {
-  /* --- paper (cream) tonal steps within one family --- */
-  --color-paper: #f7e7c8;        /* page background */
-  --color-paper-soft: #fbefd7;   /* lightest, cards / raised paper */
-  --color-paper-deep: #f0d6a4;   /* alt sections, poster paper */
-  --color-paper-edge: #e6c78f;   /* hairlines on paper */
-
-  /* --- flame (orange / red ink) --- */
-  --color-flame: #e8451c;        /* primary accent */
-  --color-flame-bright: #f5411a; /* hover / active pop */
-  --color-flame-deep: #c8390f;   /* pressed */
-
-  /* --- ink (deep navy) --- */
-  --color-ink: #16305e;          /* body text, primary UI */
-  --color-ink-deep: #0d2148;     /* headings, deepest */
-  --color-ink-soft: #45568a;     /* secondary text (AA on paper) */
-  --color-ink-faint: #8794b4;    /* tertiary / disabled */
-
-  /* fonts */
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-
-  /* motion — branded easings (no linear anywhere user-facing) */
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* slight overshoot */
-
-  /* fluid type scale */
-  --text-hero: clamp(3rem, 11vw, 11rem);
-  --text-display: clamp(2.4rem, 6vw, 5.5rem);
-  --text-title: clamp(1.8rem, 3.4vw, 3rem);
-}
-
-/* ============================================================
-   BASE
-   ============================================================ */
 :root {
-  color-scheme: light;
-  --edge: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  /* surfaces */
+  --bg: #06080c;
+  --panel: #0b0f16;
+  --panel-2: #0f141d;
+  --line: #1b2330;
+  --line-2: #273244;
+  /* text */
+  --text: #ebe7de;
+  --text-2: #a7aebb;
+  --mute: #677180;
+  /* signals */
+  --signal: #ff5a1f;
+  --blue: #4d7cff;
+  --cyan: #39d5ff;
+  --green: #3dff9a;
+  --amber: #ffc53d;
+
+  /* legacy aliases used by section modules */
+  --paper: var(--bg);
+  --paper-2: var(--panel);
+  --ink: var(--text);
+  --ink-2: var(--text-2);
+  --rule: var(--line);
+  --cobalt: var(--blue);
+
+  --serif: var(--font-serif), "Times New Roman", serif;
+  --sans: var(--font-sans), system-ui, sans-serif;
+  --mono: var(--font-mono), ui-monospace, monospace;
+
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1320px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  color-scheme: dark;
 }
 
-/* Element defaults live in @layer base so Tailwind utilities (color, size)
-   can always override them. */
-@layer base {
-  * {
-    border-color: var(--edge);
-  }
-
-  html {
-    scroll-behavior: auto; /* Lenis handles smooth scroll on desktop */
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv01";
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    overflow-x: hidden;
-  }
-
-  ::selection {
-    background: var(--color-flame);
-    color: var(--color-paper-soft);
-  }
-
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 0.98;
-    color: var(--color-ink-deep);
-    text-wrap: balance;
-  }
-
-  /* focus — branded, never the default ring */
-  :focus-visible {
-    outline: 2px solid var(--color-flame);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-/* ============================================================
-   UTILITIES
-   ============================================================ */
-
-/* fluid type-scale utilities (explicit clamps — reliable across Tailwind v4) */
-.t-hero {
-  font-size: clamp(3.2rem, 13vw, 9.5rem);
-  line-height: 0.88;
-}
-.t-display {
-  font-size: clamp(2.4rem, 6vw, 5rem);
-}
-.t-title {
-  font-size: clamp(1.75rem, 3.4vw, 2.9rem);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  background: var(--bg);
 }
 
-/* eyebrow label — used sparingly (rationed per section) */
-.label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--color-flame);
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  /* instrument grid: fine dots every 24px, stronger cross every 96px */
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.06) 1px, transparent 1.2px),
+    linear-gradient(to right, rgb(77 124 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(77 124 255 / 0.05) 1px, transparent 1px);
+  background-size:
+    24px 24px,
+    96px 96px,
+    96px 96px;
 }
 
-/* animated ink underline for links */
-.ink-underline {
-  background-image: linear-gradient(var(--color-flame), var(--color-flame));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 2px;
-  transition: background-size 0.45s var(--ease-out-expo);
-}
-.ink-underline:hover {
-  background-size: 100% 2px;
-}
-
-/* context-aware selection: navy text highlights orange (the @layer base
-   default); orange/flame text flips to a navy highlight. */
-.text-flame::selection,
-.text-flame ::selection,
-.label::selection,
-.label ::selection {
-  background: var(--color-ink);
-  color: var(--color-paper-soft);
-}
-
-/* misregistration text shadow — a static echo of the hero mechanic */
-.riso-echo {
-  text-shadow:
-    0.04em 0.03em 0 color-mix(in srgb, var(--color-flame) 55%, transparent),
-    -0.03em -0.02em 0 color-mix(in srgb, var(--color-ink) 22%, transparent);
-}
-
-/* continuous blended ink-wash — one field for the whole page so the three
-   colours bleed together instead of dividing into hard blocks */
-.inkwash {
+/* faint CRT scanlines + vignette over everything, never blocks input */
+body::after {
+  content: "";
   position: fixed;
   inset: 0;
-  z-index: -2;
   pointer-events: none;
+  z-index: 100;
   background:
-    radial-gradient(58% 48% at 88% 4%, color-mix(in srgb, var(--color-flame) 20%, transparent), transparent 62%),
-    radial-gradient(52% 46% at 6% 40%, color-mix(in srgb, var(--color-ink) 13%, transparent), transparent 60%),
-    radial-gradient(60% 50% at 92% 72%, color-mix(in srgb, var(--color-flame) 12%, transparent), transparent 64%),
-    radial-gradient(70% 60% at 30% 100%, color-mix(in srgb, var(--color-ink) 20%, transparent), transparent 66%),
-    var(--color-paper);
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.45));
 }
 
-/* paper grain — applied ONLY to a fixed, pointer-events-none layer */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
+::selection {
+  background: var(--signal);
+  color: #fff;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/* --- shared primitives ---------------------------------------------------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.fig {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--mute);
+  letter-spacing: 0.02em;
+}
+.fig b {
+  color: var(--signal);
+  font-weight: 500;
+}
+
+.section {
+  position: relative;
+  padding: clamp(96px, 13vw, 170px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+@media (min-width: 900px) {
+  .section-head {
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+.h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.h2 em {
+  color: var(--signal);
+}
+
+.lede {
+  max-width: 56ch;
+  color: var(--text-2);
+  margin-top: 18px;
+}
+
+.chip {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border: 1px solid var(--line-2);
+  border-radius: 3px;
+  color: var(--text-2);
+  background: rgb(255 255 255 / 0.02);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 11px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 3px;
+  color: var(--text);
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+.btn:hover {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+.btn--signal {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #fff;
+}
+.btn--signal:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--bg);
+}
+
+/* Instrument panel with corner brackets. */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, rgb(15 20 29 / 0.92), rgb(9 12 18 / 0.92));
+  border: 1px solid var(--line);
+}
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--signal);
+  border-style: solid;
   pointer-events: none;
-  opacity: 0.5;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+.panel::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
 }
 
-/* --- per-project motif animations (case-study covers) --- */
-.motif-el {
-  transform-box: fill-box;
+/* Live status dot. */
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--green);
 }
-@keyframes motifSpin {
-  to { transform: rotate(360deg); }
+.live::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 0 currentColor;
+  animation: livePulse 1.8s ease-out infinite;
 }
-/* AdvanceMask: dust drawn into the filter + breathing */
-@keyframes maskInL {
-  0% { transform: translateX(0); opacity: 0; }
-  20% { opacity: 0.6; }
-  80% { opacity: 0.6; }
-  100% { transform: translateX(150px); opacity: 0; }
-}
-@keyframes maskInR {
-  0% { transform: translateX(0); opacity: 0; }
-  20% { opacity: 0.6; }
-  80% { opacity: 0.6; }
-  100% { transform: translateX(-150px); opacity: 0; }
-}
-@keyframes maskBreath {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.04); }
-}
-@keyframes motifBar {
-  0%, 100% { transform: scaleY(0.22); }
-  50% { transform: scaleY(1); }
-}
-@keyframes motifTravel {
-  0% { transform: translateX(0); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateX(85%); opacity: 0; }
-}
-@keyframes motifRing {
-  0% { transform: scale(0.45); opacity: 0.7; }
-  100% { transform: scale(1.7); opacity: 0; }
-}
-@keyframes motifPulse {
-  0%, 100% { opacity: 0.4; transform: scale(0.88); }
-  50% { opacity: 1; transform: scale(1.12); }
-}
-@keyframes motifDraw {
-  from { stroke-dashoffset: 620; }
-  to { stroke-dashoffset: 0; }
+@keyframes livePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(61 255 154 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgb(61 255 154 / 0);
+  }
 }
 
-/* flowing wavelength (contact) */
-.wave-flow {
-  animation: waveFlow 7s linear infinite;
+/* Reveal-on-scroll: components set data-in="true" once visible. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
 }
-@keyframes waveFlow {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-/* halftone dot field — decorative background for calm sections */
-.halftone {
-  background-image: radial-gradient(
-    var(--color-flame) 22%,
-    transparent 23%
-  );
-  background-size: 9px 9px;
+[data-reveal][data-in="true"] {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+  html {
+    scroll-behavior: auto;
   }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }

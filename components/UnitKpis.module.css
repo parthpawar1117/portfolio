@@ -1,0 +1,113 @@
+.strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 20px 24px;
+  background: var(--bg);
+}
+
+.value {
+  font-family: var(--serif);
+  font-size: clamp(48px, 5vw, 76px);
+  line-height: 0.9;
+  color: var(--c);
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  min-height: 2.6em;
+}
+
+.units {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.u {
+  aspect-ratio: 1;
+  background: rgb(255 255 255 / 0.05);
+  transition:
+    background 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s;
+}
+.u[data-on="true"] {
+  background: var(--c);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c) 55%, transparent);
+}
+.u[data-more] {
+  background: transparent;
+  outline: 1px dashed color-mix(in srgb, var(--c) 70%, transparent);
+  outline-offset: -1px;
+  opacity: 0;
+}
+.u[data-more="true"] {
+  opacity: 1;
+  animation: grow 1.4s ease-in-out infinite;
+}
+@keyframes grow {
+  50% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+}
+
+.units[data-unit="dot"] .u {
+  border-radius: 50%;
+}
+.units[data-unit="cell"] {
+  gap: 2px;
+}
+/* people: a head + shoulders silhouette per unit */
+.units[data-unit="person"] {
+  gap: 8px;
+}
+.units[data-unit="person"] .u {
+  aspect-ratio: 0.7;
+  -webkit-mask: radial-gradient(circle at 50% 22%, #000 26%, transparent 27%),
+    linear-gradient(#000, #000) bottom / 100% 48% no-repeat;
+  mask: radial-gradient(circle at 50% 22%, #000 26%, transparent 27%),
+    linear-gradient(#000, #000) bottom / 100% 48% no-repeat;
+}
+
+.ring {
+  width: 100%;
+  max-width: 120px;
+  margin-top: 4px;
+  transform: rotate(-90deg);
+}
+.ringTrack {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.06);
+  stroke-width: 8;
+}
+.ringFill {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 6px var(--c));
+}
+.ringText {
+  fill: var(--text);
+  font-family: var(--mono);
+  font-size: 14px;
+  transform: rotate(90deg);
+  transform-origin: 50px 50px;
+}

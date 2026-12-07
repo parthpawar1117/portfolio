@@ -1,0 +1,222 @@
+.hero {
+  --intro: 1;
+  --dend: 0;
+  --fly: 0;
+  position: relative;
+  height: 420vh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- intro copy ----------------------------------------------------------- */
+.intro {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: clamp(32px, 8vh, 96px);
+  opacity: var(--intro);
+  transform: translateY(calc((1 - var(--intro)) * -40px));
+  pointer-events: none;
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(64px, min(15vw, 24vh), 220px);
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+  margin: 14px 0 22px;
+  text-shadow: 0 0 40px rgb(6 8 12 / 0.9);
+}
+.title em {
+  color: var(--signal);
+}
+
+.intro :global(.live) {
+  margin-top: 14px;
+}
+
+.role {
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.tagline {
+  max-width: 30ch;
+  margin-top: 8px;
+  font-size: clamp(17px, 1.6vw, 21px);
+  color: var(--ink-2);
+}
+
+.hint {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--signal);
+  animation: pulse 1.6s var(--ease) infinite;
+}
+@keyframes pulse {
+  50% {
+    transform: scale(1.8);
+    opacity: 0.4;
+  }
+}
+
+.loading {
+  margin-top: 6px;
+}
+.hero[data-ready="true"] .loading {
+  display: none;
+}
+
+/* On phones the portrait sits on top; keep the copy readable on the paper. */
+@media (max-width: 899px) {
+  .intro > :global(.fig):first-child {
+    display: none;
+  }
+  .title {
+    font-size: clamp(60px, 18vw, 120px);
+    margin: 0 0 14px;
+  }
+  .tagline {
+    font-size: 16px;
+  }
+  .hint {
+    margin-top: 16px;
+  }
+}
+
+/* --- dendrogram caption --------------------------------------------------- */
+.dendCaption {
+  position: absolute;
+  left: 6%;
+  top: 14%;
+  max-width: 38%;
+  opacity: var(--dend);
+  pointer-events: none;
+}
+.dendNote em {
+  color: var(--signal);
+}
+.dendNote {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.4vw, 52px);
+  line-height: 1.02;
+  margin-top: 12px;
+}
+@media (max-width: 899px) {
+  .dendCaption {
+    left: 16px;
+    right: 16px;
+    top: 53%;
+    max-width: none;
+  }
+  .dendNote {
+    font-size: 24px;
+  }
+}
+
+/* --- exploded view cards ------------------------------------------------- */
+.explode {
+  position: absolute;
+  left: 6%;
+  top: 50%;
+  width: min(34%, 420px);
+  transform: translateY(calc(-50% + (1 - var(--fly)) * 30px));
+  opacity: var(--fly);
+  pointer-events: none;
+}
+
+.cards {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.card {
+  --c: var(--cyan);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px 16px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 10%, transparent), rgb(11 15 22 / 0.85));
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--c);
+}
+.card:nth-child(2) {
+  --c: var(--signal);
+}
+.card:nth-child(3) {
+  --c: var(--green);
+}
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+}
+.cardLabel {
+  font-family: var(--serif);
+  font-size: clamp(30px, 3.2vw, 48px);
+  line-height: 1;
+  color: var(--c);
+}
+.cardNote {
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+@media (max-width: 899px) {
+  .explode {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    top: auto;
+    bottom: 3%;
+    transform: translateY(calc((1 - var(--fly)) * 30px));
+  }
+  .explode > :global(.fig) {
+    display: none;
+  }
+  .cards {
+    gap: 6px;
+  }
+  .card {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 12px;
+  }
+  .cardTop :global(.fig):first-child,
+  .cardNote {
+    display: none;
+  }
+  .cardLabel {
+    font-size: 22px;
+    order: -1;
+  }
+}

@@ -1,19 +1,25 @@
-import { Hero } from "@/components/hero/Hero";
-import { About } from "@/components/sections/About";
-import { Framework } from "@/components/sections/Framework";
-import { Projects } from "@/components/sections/Projects";
-import { TechStack } from "@/components/sections/TechStack";
-import { Contact } from "@/components/sections/Contact";
+import Experiments from "@/components/Experiments";
+import Features from "@/components/Features";
+import Hero from "@/components/Hero";
+import Hud from "@/components/Hud";
+import Inference from "@/components/Inference";
+import ModelCard from "@/components/ModelCard";
+import Ventures from "@/components/Ventures";
+import TrainingRun from "@/components/TrainingRun";
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <About />
-      <Framework />
-      <Projects />
-      <TechStack />
-      <Contact />
+      <Hud />
+      <main>
+        <Hero />
+        <TrainingRun />
+        <Experiments />
+        <Ventures />
+        <Features />
+        <Inference />
+      </main>
+      <ModelCard />
     </>
   );
 }

@@ -1,0 +1,32 @@
+# Parth Pawar
+
+> Parth Pawar is an AI/ML engineering student (B.Tech AI & ML, Vijaybhoomi University) from Pune, India,
+> and a founder. This site, parth.fit(), presents his work as a live ML console where every project
+> diagram is running.
+
+## Roles
+
+- Co-Founder & CMO, FundNexus (2025–present): matching early-stage startups with investors; 60+ startups,
+  30+ investors, a 13-member team. https://fundnexus.in
+- Head of Operations, Campus D2C (2025–present): essentials delivered to hostel rooms; 100+ orders a month,
+  100% fulfilment. https://d2c.aexiz.in
+- Innovator, AdvanceMask (2020): active-airflow protective mask; patent filing; 2nd internationally at
+  Jigyasa 2022.
+
+## Selected projects
+
+- The Crypto Red List: IUCN-style extinction risk for the top 500 cryptocurrencies; out-of-sample AUC 0.748.
+  https://crypto-red-list.vercel.app
+- VoiceLens: Telegram voice notes as text on Even G2 smart glasses, with spoken replies in the sender's format.
+- WardPulse: offline-first ward console for low-cost patient monitors; warns 18.5 minutes before a threshold
+  alarm in its validation lab (simulated data). https://wardpulse-cyan.vercel.app
+- QuantumVault: post-quantum Bitcoin Cash vault using Winternitz one-time signatures verified on-chain.
+- Featherweight Locks: a pipeline of small local LLMs that cleans messy spreadsheets; +32.6 points over the
+  stock team on five held-out seeds.
+- Why Did My Bag Move?, FeeReflex, CyberSentinel, EEG agglomerative clustering, LibraIQ, CampusFix.
+
+## Links
+
+- Resume: /ParthPawar-Resume.pdf
+- GitHub: https://github.com/parthpawar1117
+- LinkedIn: https://www.linkedin.com/in/parth-pawar-221a2b335/

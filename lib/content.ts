@@ -61,6 +61,97 @@ export type Experiment = {
 export const experiments: Experiment[] = [
   {
     run: "r-01",
+    slug: "crypto-red-list",
+    name: "The Crypto Red List",
+    tag: "ML · risk model · data viz",
+    year: "2026",
+    status: "live",
+    stack: ["Next.js", "TypeScript", "CoinMarketCap API", "Logistic model", "Vitest"],
+    summary:
+      "An IUCN-style extinction-risk list for the top 500 cryptocurrencies: each coin gets a measured chance of vanishing within 12 months, tested on years the model never saw.",
+    metrics: [
+      { k: "out-of-sample AUC", v: "0.748" },
+      { k: "riskiest tenth vs base", v: "5.1×" },
+      { k: "tests", v: "130" },
+    ],
+    notes: [
+      "Trained on quarterly cohorts Nov 2019 – Nov 2021, tested on Nov 2022 – Nov 2025 (5,526 unseen coin-quarters).",
+      "CMC's historical census includes coins that later died, so there is no survivorship bias.",
+      "On 15 Nov 2022 it named 10 coins most at risk; 8 of them vanished within a year.",
+    ],
+    repo: `${GH}/crypto-red-list`,
+    site: "https://crypto-red-list.vercel.app",
+  },
+  {
+    run: "r-02",
+    slug: "voicelens",
+    name: "VoiceLens",
+    tag: "smart glasses · speech · Telegram",
+    year: "2026",
+    status: "shipped",
+    stack: ["Even G2 SDK", "TypeScript", "Python", "Telethon", "faster-whisper", "CUDA"],
+    summary:
+      "Telegram voice notes shown as text on Even G2 glasses, which have no speaker. Reply by speaking: voice notes get a voice note in your own voice, texts get text.",
+    metrics: [
+      { k: "voice note → text (GPU)", v: "0.17–0.25 s" },
+      { k: "tests, written first", v: "163" },
+      { k: "undo before send", v: "5 s" },
+    ],
+    notes: [
+      "Hybrid transcription: Telegram's own transcribeAudio on Premium, otherwise Whisper small on the user's GPU.",
+      "Hindi and Hinglish arrive as English, because the G2 font can't draw Devanagari.",
+      "The reply matches the sender's format; swipe up is always text, swipe down always voice.",
+    ],
+    repo: `${GH}/voicelens`,
+    site: "https://landing-six-rho-51.vercel.app",
+  },
+  {
+    run: "r-03",
+    slug: "quantumvault",
+    name: "QuantumVault",
+    tag: "post-quantum crypto · Bitcoin Cash",
+    year: "2026",
+    status: "live",
+    stack: ["CashScript", "TypeScript", "WOTS", "BCH 2026 VM", "Vitest"],
+    summary:
+      "A Bitcoin Cash vault locked by a Winternitz one-time signature verified on-chain with nothing but SHA-256, so a quantum computer has no key to break. Every spend rotates the key.",
+    metrics: [
+      { k: "hash chains per key", v: "67" },
+      { k: "attacks rejected", v: "5 / 5" },
+      { k: "full spend", v: "3–4.3 kB" },
+    ],
+    notes: [
+      "WOTS with w = 16: 64 message chains plus 3 checksum chains, folded into one 32-byte root.",
+      "Uses the May 2026 BCH loops upgrade; op cost ≈ 1.55M + 1,361 per chain hash, measured on the VM.",
+      "Forged signature, swapped recipient, attacker's next key, leaked change and key reuse all fail in the contract.",
+    ],
+    repo: `${GH}/quantumvault`,
+    site: "https://parthpawar1117.github.io/quantumvault/",
+  },
+  {
+    run: "r-04",
+    slug: "featherweight-locks",
+    name: "Featherweight Locks",
+    tag: "local LLMs · data cleaning",
+    year: "2026",
+    status: "shipped",
+    stack: ["Ollama", "qwen2.5:1.5b", "Mozilla Otari", "YAML pipelines", "Python"],
+    summary:
+      "A team of small local models that cleans a deliberately terrible spreadsheet: sixteen stages on one 1.5B model, each allowed to fix exactly one column.",
+    metrics: [
+      { k: "vs stock, 5 held-out seeds", v: "+32.6 pts" },
+      { k: "model weights", v: "0.99 GB vs 1.93" },
+      { k: "repair per GB", v: "87.5 vs 31.0" },
+    ],
+    notes: [
+      "Scored card: 86.6% net repair against the stock team's 59.8%, with 2 clean cells broken instead of 6.",
+      "Tuned on 3 dev seeds, reported on 5 seeds never looked at; it wins on every one.",
+      "Ablations: removing any single stage lowers the score, so every stage earns its place.",
+    ],
+    repo: `${GH}/otari-fight-night-featherweight`,
+  },
+  {
+    run: "r-05",
     slug: "why-did-my-bag-move",
     name: "Why Did My Bag Move?",
     tag: "fintech · data · MCP",
@@ -83,7 +174,7 @@ export const experiments: Experiment[] = [
     site: "https://why-did-my-bag-move.vercel.app",
   },
   {
-    run: "r-02",
+    run: "r-06",
     slug: "feereflex",
     name: "FeeReflex",
     tag: "DeFi · Uniswap v4 hook",
@@ -107,7 +198,7 @@ export const experiments: Experiment[] = [
     site: "https://sepolia.uniscan.xyz/address/0x5323057F37Af59216D7de5CA7c3e965c57f8A080",
   },
   {
-    run: "r-03",
+    run: "r-07",
     slug: "cybersentinel",
     name: "CyberSentinel",
     tag: "security · posture scoring",
@@ -131,7 +222,7 @@ export const experiments: Experiment[] = [
     site: "https://cybersentinel-orcin-nine.vercel.app",
   },
   {
-    run: "r-04",
+    run: "r-08",
     slug: "eeg-analysis",
     name: "EEG Clustering",
     tag: "ML research · unsupervised",
@@ -154,7 +245,7 @@ export const experiments: Experiment[] = [
     site: "https://eeg-agglomerative-clustering.vercel.app",
   },
   {
-    run: "r-05",
+    run: "r-09",
     slug: "libraiq",
     name: "LibraIQ",
     tag: "ML · classification",
@@ -175,7 +266,7 @@ export const experiments: Experiment[] = [
     repo: `${GH}/library-book-demand-prediction`,
   },
   {
-    run: "r-06",
+    run: "r-10",
     slug: "campusfix",
     name: "CampusFix",
     tag: "HCI · UX research",
@@ -197,7 +288,7 @@ export const experiments: Experiment[] = [
     site: "https://parthpawar1117.github.io/CampusFix/",
   },
   {
-    run: "r-07",
+    run: "r-11",
     slug: "advancemask",
     name: "AdvanceMask",
     tag: "hardware · invention",

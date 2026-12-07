@@ -25,7 +25,7 @@ each project's own repo.
 |---|---|---|---|
 | The Crypto Red List | IUCN-style extinction risk for the top 500 coins; AUC 0.748 on unseen years | [live](https://crypto-red-list.vercel.app) | [repo](https://github.com/parthpawar1117/crypto-red-list) |
 | VoiceLens | Telegram voice notes as text on Even G2 glasses, spoken replies in the sender's format | [site](https://landing-six-rho-51.vercel.app) | [repo](https://github.com/parthpawar1117/voicelens) |
-| WardPulse | Offline-first ward console for low-cost patient monitors; warns 18.5 min before a threshold alarm in its validation lab | [live](https://wardpulse-cyan.vercel.app) | [repo](https://github.com/parthpawar1117/wardpulse/tree/post-hackathon/complete) |
+| WardPulse | Offline-first ward console for low-cost patient monitors; warns 18.5 min before a threshold alarm in its validation lab | [live](https://wardpulse-cyan.vercel.app) | [repo](https://github.com/parthpawar1117/wardpulse) |
 | QuantumVault | Post-quantum Bitcoin Cash vault: Winternitz signatures verified on-chain | [live](https://parthpawar1117.github.io/quantumvault/) | [repo](https://github.com/parthpawar1117/quantumvault) |
 | Featherweight Locks | 16 small local-model stages that clean a messy CSV; +32.6 pts over stock on 5 held-out seeds | — | [repo](https://github.com/parthpawar1117/otari-fight-night-featherweight) |
 | Why Did My Bag Move? | Explains a crypto portfolio's 24h move with every number cited to an API call | [live](https://why-did-my-bag-move.vercel.app) | [repo](https://github.com/parthpawar1117/why-did-my-bag-move) |

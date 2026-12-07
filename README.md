@@ -5,6 +5,8 @@ every diagram is actually running.
 
 **Live: https://portfolio-chi-inky-84.vercel.app**
 
+![parth.fit() hero: halftone portrait and name on the dark console](docs/hero.png)
+
 | Section | What runs |
 |---|---|
 | fig. 1–2 · hero | Halftone pixel portrait (same technique as the previous portfolio) → live average-linkage dendrogram (cut at k = 3) → exploded view of the three clusters (ENGINEER / BUILDER / FOUNDER) |
@@ -32,7 +34,7 @@ each project's own repo.
 | EEG clustering | From-scratch agglomerative clustering on BEED, 100% agreement with scikit-learn | [notebook](https://eeg-agglomerative-clustering.vercel.app) | [repo](https://github.com/parthpawar1117/eeg-agglomerative-clustering) |
 | LibraIQ | Library book demand classifier with a Streamlit dashboard | — | [repo](https://github.com/parthpawar1117/library-book-demand-prediction) |
 | CampusFix | Hostel complaint system UX research and IA | [live](https://parthpawar1117.github.io/CampusFix/) | [repo](https://github.com/parthpawar1117/CampusFix) |
-| AdvanceMask | Active-airflow protective mask, patent filing | — | — |
+| AdvanceMask | Active-airflow protective mask; represented India at Jigyasa 2022 | — | — |
 
 ## Stack
 
@@ -51,6 +53,19 @@ the cursor. `lib/cluster.ts` then clusters 140 representative cells for the dend
 
 Hosted on the Vercel project `portfolio`, so the URL above stays the same. `vercel.json` pins the Next.js
 build because that project was created with a Vite preset.
+
+## Old links
+
+This site replaced an earlier portfolio on the same Vercel project, and links to it are still out there
+(LinkedIn, resume, internship forms). None of them break:
+
+- `/work/<slug>` → `/#<slug>` (308), landing on that project's run; `/work` → `/#experiments`.
+- `/work/totp-authenticator`, a project not on this site, → `/#experiments`.
+- The old section anchors `#about`, `#work`, `#stack` and `#contact` still exist on the page.
+- `parth-fit.vercel.app` 308-redirects every path here.
+- `/llms.txt` describes the site for AI crawlers; `/ParthPawar-Resume.pdf` keeps its old path.
+
+`tests/legacy-links.test.ts` checks the redirects and anchors.
 
 ## Develop
 

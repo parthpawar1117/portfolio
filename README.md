@@ -9,7 +9,7 @@ every diagram is actually running.
 |---|---|
 | fig. 1–2 · hero | Halftone pixel portrait (same technique as the previous portfolio) → live average-linkage dendrogram (cut at k = 3) → exploded view of the three clusters (ENGINEER / BUILDER / FOUNDER) |
 | fig. 3 · training run | Loss curve streaming 2020 → now with checkpoint markers, synced to a console printing each milestone |
-| fig. 4 · experiments | Eleven projects, newest first, each with a live diagram of its real mechanism: Crypto Red List calibration on unseen years, VoiceLens voice-note → glasses → reply flow, QuantumVault WOTS verification and op cost, featherweight-locks column-lock pipeline, Bag Move β-decomposition, FeeReflex fee formula, CyberSentinel posture index, EEG windowed clustering, LibraIQ classification, CampusFix MoSCoW + tree test, AdvanceMask capture rate |
+| fig. 4 · experiments | Twelve projects, newest first, each with a live diagram of its real mechanism: Crypto Red List calibration on unseen years, VoiceLens voice-note → glasses → reply flow, WardPulse early warning vs a naive threshold monitor, QuantumVault WOTS verification and op cost, featherweight-locks column-lock pipeline, Bag Move β-decomposition, FeeReflex fee formula, CyberSentinel posture index, EEG windowed clustering, LibraIQ classification, CampusFix MoSCoW + tree test, AdvanceMask capture rate |
 | fig. 5 · in production | Traction as unit visualisation, live FundNexus matching graph, Campus D2C delivery simulation, experience as a live `ps` table |
 | fig. 6 · feature importance | Bars computed live: start at zero, re-rank, converge exactly on the final values |
 | fig. 7 · inference | Contact as a `model.predict()` terminal (a `mailto:` link; nothing is submitted) |
@@ -23,6 +23,7 @@ each project's own repo.
 |---|---|---|---|
 | The Crypto Red List | IUCN-style extinction risk for the top 500 coins; AUC 0.748 on unseen years | [live](https://crypto-red-list.vercel.app) | [repo](https://github.com/parthpawar1117/crypto-red-list) |
 | VoiceLens | Telegram voice notes as text on Even G2 glasses, spoken replies in the sender's format | [site](https://landing-six-rho-51.vercel.app) | [repo](https://github.com/parthpawar1117/voicelens) |
+| WardPulse | Offline-first ward console for low-cost patient monitors; warns 18.5 min before a threshold alarm in its validation lab | [live](https://wardpulse-cyan.vercel.app) | [repo](https://github.com/parthpawar1117/wardpulse/tree/post-hackathon/complete) |
 | QuantumVault | Post-quantum Bitcoin Cash vault: Winternitz signatures verified on-chain | [live](https://parthpawar1117.github.io/quantumvault/) | [repo](https://github.com/parthpawar1117/quantumvault) |
 | Featherweight Locks | 16 small local-model stages that clean a messy CSV; +32.6 pts over stock on 5 held-out seeds | — | [repo](https://github.com/parthpawar1117/otari-fight-night-featherweight) |
 | Why Did My Bag Move? | Explains a crypto portfolio's 24h move with every number cited to an API call | [live](https://why-did-my-bag-move.vercel.app) | [repo](https://github.com/parthpawar1117/why-did-my-bag-move) |

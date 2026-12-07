@@ -107,6 +107,29 @@ export const experiments: Experiment[] = [
   },
   {
     run: "r-03",
+    slug: "wardpulse",
+    name: "WardPulse",
+    tag: "healthcare · signal processing · offline-first",
+    year: "2026",
+    status: "live",
+    stack: ["React 19", "TypeScript", "Web Workers", "IndexedDB", "PWA", "Vitest"],
+    summary:
+      "An offline-first ward console for low-cost patient monitors: it knows when not to trust a reading, warns before thresholds trip, pages staff and survives the internet dropping.",
+    metrics: [
+      { k: "early warning vs threshold", v: "18.5 min" },
+      { k: "false alarms / bed-hour", v: "0.00 vs 0.33" },
+      { k: "tests", v: "187" },
+    ],
+    notes: [
+      "Every second of PPG gets a signal-quality score; 98.8% of readings taken while a patient moves are held out of scoring.",
+      "Per-patient baselines and CUSUM trend detection; unanswered P1 emergencies page the nurse, then the doctor.",
+      "A validation lab replays 40 simulated bed-hours through the real pipeline in the browser. Simulated patients, not a medical device.",
+    ],
+    repo: `${GH}/wardpulse/tree/post-hackathon/complete`,
+    site: "https://wardpulse-cyan.vercel.app",
+  },
+  {
+    run: "r-04",
     slug: "quantumvault",
     name: "QuantumVault",
     tag: "post-quantum crypto · Bitcoin Cash",
@@ -129,7 +152,7 @@ export const experiments: Experiment[] = [
     site: "https://parthpawar1117.github.io/quantumvault/",
   },
   {
-    run: "r-04",
+    run: "r-05",
     slug: "featherweight-locks",
     name: "Featherweight Locks",
     tag: "local LLMs · data cleaning",
@@ -151,7 +174,7 @@ export const experiments: Experiment[] = [
     repo: `${GH}/otari-fight-night-featherweight`,
   },
   {
-    run: "r-05",
+    run: "r-06",
     slug: "why-did-my-bag-move",
     name: "Why Did My Bag Move?",
     tag: "fintech · data · MCP",
@@ -174,7 +197,7 @@ export const experiments: Experiment[] = [
     site: "https://why-did-my-bag-move.vercel.app",
   },
   {
-    run: "r-06",
+    run: "r-07",
     slug: "feereflex",
     name: "FeeReflex",
     tag: "DeFi · Uniswap v4 hook",
@@ -198,7 +221,7 @@ export const experiments: Experiment[] = [
     site: "https://sepolia.uniscan.xyz/address/0x5323057F37Af59216D7de5CA7c3e965c57f8A080",
   },
   {
-    run: "r-07",
+    run: "r-08",
     slug: "cybersentinel",
     name: "CyberSentinel",
     tag: "security · posture scoring",
@@ -222,7 +245,7 @@ export const experiments: Experiment[] = [
     site: "https://cybersentinel-orcin-nine.vercel.app",
   },
   {
-    run: "r-08",
+    run: "r-09",
     slug: "eeg-analysis",
     name: "EEG Clustering",
     tag: "ML research · unsupervised",
@@ -245,7 +268,7 @@ export const experiments: Experiment[] = [
     site: "https://eeg-agglomerative-clustering.vercel.app",
   },
   {
-    run: "r-09",
+    run: "r-10",
     slug: "libraiq",
     name: "LibraIQ",
     tag: "ML · classification",
@@ -266,7 +289,7 @@ export const experiments: Experiment[] = [
     repo: `${GH}/library-book-demand-prediction`,
   },
   {
-    run: "r-10",
+    run: "r-11",
     slug: "campusfix",
     name: "CampusFix",
     tag: "HCI · UX research",
@@ -288,7 +311,7 @@ export const experiments: Experiment[] = [
     site: "https://parthpawar1117.github.io/CampusFix/",
   },
   {
-    run: "r-11",
+    run: "r-12",
     slug: "advancemask",
     name: "AdvanceMask",
     tag: "hardware · invention",

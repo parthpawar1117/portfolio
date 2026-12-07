@@ -11,6 +11,7 @@ import QuantumVault from "./diagrams/QuantumVault";
 import RedList from "./diagrams/RedList";
 import Sentinel from "./diagrams/Sentinel";
 import VoiceLens from "./diagrams/VoiceLens";
+import Ward from "./diagrams/Ward";
 import Reveal from "./Reveal";
 import styles from "./Experiments.module.css";
 
@@ -23,6 +24,10 @@ const DIAGRAMS: Record<string, { Comp: ComponentType; caption: string }> = {
   voicelens: {
     Comp: VoiceLens,
     caption: "A voice note reaches the glasses as text in about 0.2 s; the spoken reply goes out in the sender's format after a 5 s undo.",
+  },
+  wardpulse: {
+    Comp: Ward,
+    caption: "One simulated hour of a slowly deteriorating patient: the trend alarm fires 18.5 min before a naive HR > 110 monitor, and disturbed readings are held.",
   },
   quantumvault: {
     Comp: QuantumVault,
@@ -72,7 +77,7 @@ export default function Experiments() {
           </p>
           <div>
             <h2 className="h2">
-              Eleven runs.
+              Twelve runs.
               <br />
               <em>Every diagram is running.</em>
             </h2>

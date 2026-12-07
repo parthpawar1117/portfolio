@@ -3,9 +3,10 @@ import { checkpoints, experiments, features, ventures, site } from "@/lib/conten
 
 describe("content", () => {
   it("leads with this week's four builds, then the earlier strongest work", () => {
-    expect(experiments.slice(0, 6).map((e) => e.slug)).toEqual([
+    expect(experiments.slice(0, 7).map((e) => e.slug)).toEqual([
       "crypto-red-list",
       "voicelens",
+      "wardpulse",
       "quantumvault",
       "featherweight-locks",
       "why-did-my-bag-move",
@@ -15,11 +16,12 @@ describe("content", () => {
 
   it("gives every new build a source repo, and a live demo where one exists", () => {
     const bySlug = Object.fromEntries(experiments.map((e) => [e.slug, e]));
-    for (const slug of ["crypto-red-list", "voicelens", "quantumvault", "featherweight-locks"]) {
+    for (const slug of ["crypto-red-list", "voicelens", "wardpulse", "quantumvault", "featherweight-locks"]) {
       expect(bySlug[slug].repo).toMatch(/^https:\/\/github\.com\/parthpawar1117\//);
     }
     expect(bySlug["crypto-red-list"].site).toBe("https://crypto-red-list.vercel.app");
     expect(bySlug["voicelens"].site).toBe("https://landing-six-rho-51.vercel.app");
+    expect(bySlug["wardpulse"].site).toBe("https://wardpulse-cyan.vercel.app");
     expect(bySlug["quantumvault"].site).toBe("https://parthpawar1117.github.io/quantumvault/");
   });
 

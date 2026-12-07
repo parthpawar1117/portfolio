@@ -125,7 +125,7 @@ export const experiments: Experiment[] = [
       "Per-patient baselines and CUSUM trend detection; unanswered P1 emergencies page the nurse, then the doctor.",
       "A validation lab replays 40 simulated bed-hours through the real pipeline in the browser. Simulated patients, not a medical device.",
     ],
-    repo: `${GH}/wardpulse/tree/post-hackathon/complete`,
+    repo: `${GH}/wardpulse`,
     site: "https://wardpulse-cyan.vercel.app",
   },
   {

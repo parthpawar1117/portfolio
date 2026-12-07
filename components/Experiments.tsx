@@ -92,7 +92,7 @@ export default function Experiments() {
           {experiments.map((e, i) => {
             const d = DIAGRAMS[e.slug];
             return (
-              <Reveal as="article" key={e.slug} className={`panel ${styles.run}`} threshold={0.08}>
+              <Reveal as="article" key={e.slug} id={e.slug} className={`panel ${styles.run}`} threshold={0.08}>
                 <header className={styles.head}>
                   <span className={styles.runId}>{e.run}</span>
                   <span className={styles.status} data-status={e.status}>

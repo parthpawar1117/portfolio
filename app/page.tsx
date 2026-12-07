@@ -13,10 +13,15 @@ export default function Home() {
       <Hud />
       <main>
         <Hero />
+        {/* Anchors kept from the previous portfolio, so old #about/#work/#stack/#contact links still land. */}
+        <span id="about" aria-hidden="true" />
         <TrainingRun />
+        <span id="work" aria-hidden="true" />
         <Experiments />
         <Ventures />
+        <span id="stack" aria-hidden="true" />
         <Features />
+        <span id="contact" aria-hidden="true" />
         <Inference />
       </main>
       <ModelCard />

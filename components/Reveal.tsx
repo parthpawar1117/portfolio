@@ -8,6 +8,7 @@ import { useEffect, useRef, type ElementType, type ReactNode, type CSSProperties
  */
 export default function Reveal({
   as: Tag = "div",
+  id,
   children,
   className,
   index = 0,
@@ -15,6 +16,7 @@ export default function Reveal({
   style,
 }: {
   as?: ElementType;
+  id?: string;
   children: ReactNode;
   className?: string;
   index?: number;
@@ -40,7 +42,7 @@ export default function Reveal({
   }, [threshold]);
 
   return (
-    <Tag ref={ref} data-reveal="" className={className} style={{ ...style, "--i": index } as CSSProperties}>
+    <Tag ref={ref} id={id} data-reveal="" className={className} style={{ ...style, "--i": index } as CSSProperties}>
       {children}
     </Tag>
   );

@@ -4,14 +4,34 @@ import BagMove from "./diagrams/BagMove";
 import CampusFix from "./diagrams/CampusFix";
 import Eeg from "./diagrams/Eeg";
 import FeeReflex from "./diagrams/FeeReflex";
+import Featherweight from "./diagrams/Featherweight";
 import LibraIq from "./diagrams/LibraIq";
 import Mask from "./diagrams/Mask";
+import QuantumVault from "./diagrams/QuantumVault";
+import RedList from "./diagrams/RedList";
 import Sentinel from "./diagrams/Sentinel";
+import VoiceLens from "./diagrams/VoiceLens";
 import Reveal from "./Reveal";
 import styles from "./Experiments.module.css";
 
 /** Each run gets a live diagram of its real mechanism. */
 const DIAGRAMS: Record<string, { Comp: ComponentType; caption: string }> = {
+  "crypto-red-list": {
+    Comp: RedList,
+    caption: "Calibration on the years the model never saw: predicted chance of vanishing vs how many coins actually vanished, per IUCN category.",
+  },
+  voicelens: {
+    Comp: VoiceLens,
+    caption: "A voice note reaches the glasses as text in about 0.2 s; the spoken reply goes out in the sender's format after a 5 s undo.",
+  },
+  quantumvault: {
+    Comp: QuantumVault,
+    caption: "The covenant hashes each of the 67 revealed chains to its end, folds them into a root, checks the commitment, then rotates the key.",
+  },
+  "featherweight-locks": {
+    Comp: Featherweight,
+    caption: "A junk gate, then one lock per column, each touching only its own column. Right: real per-column repair rates against the stock team.",
+  },
   "why-did-my-bag-move": {
     Comp: BagMove,
     caption: "Each API call gets an evidence ID, then the move is split with β×M, S−M and a residual that sums exactly.",
@@ -52,7 +72,7 @@ export default function Experiments() {
           </p>
           <div>
             <h2 className="h2">
-              Seven runs.
+              Eleven runs.
               <br />
               <em>Every diagram is running.</em>
             </h2>

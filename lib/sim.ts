@@ -44,3 +44,11 @@ export function decompose({ coin, market, sector, beta }: { coin: number; market
   const s = sector - market;
   return { market: m, sector: s, residual: coin - m - s };
 }
+
+/* --- QuantumVault: Winternitz (w = 16) digits ----------------------------- */
+const WOTS_W = 16;
+/** 64 message digits (0–15) plus the 3-digit base-16 checksum Σ(15 − d), max 960 < 16³. */
+export function wotsDigits(msg: number[]): number[] {
+  const sum = msg.reduce((a, d) => a + (WOTS_W - 1 - d), 0);
+  return [...msg, (sum >> 8) & 15, (sum >> 4) & 15, sum & 15];
+}

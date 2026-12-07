@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decompose, grade, postureIndex, reflexFee, SCANNERS } from "@/lib/sim";
+import { decompose, grade, postureIndex, reflexFee, SCANNERS, wotsDigits } from "@/lib/sim";
 
 describe("reflexFee (FeeReflex hook formula)", () => {
   it("charges the base fee when the gap is below base", () => {
@@ -45,5 +45,14 @@ describe("decompose (Why Did My Bag Move?)", () => {
     expect(d.market).toBeCloseTo(-0.036);
     expect(d.sector).toBeCloseTo(-0.015);
     expect(d.market + d.sector + d.residual).toBeCloseTo(-0.062, 10);
+  });
+});
+
+describe("wotsDigits (QuantumVault, w = 16)", () => {
+  it("appends a 3-digit base-16 checksum of (15 − d) to the 64 message digits", () => {
+    const zeros = wotsDigits(Array(64).fill(0)); // checksum 64·15 = 960 = 0x3C0
+    expect(zeros).toHaveLength(67);
+    expect(zeros.slice(64)).toEqual([3, 12, 0]);
+    expect(wotsDigits(Array(64).fill(15)).slice(64)).toEqual([0, 0, 0]);
   });
 });
